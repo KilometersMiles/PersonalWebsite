@@ -8,6 +8,13 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      const redirectPath = sessionStorage.getItem('spa-redirect');
+      if (redirectPath?.startsWith('/') && !redirectPath.startsWith('//')) {
+        sessionStorage.removeItem('spa-redirect');
+        history.replaceState(null, '', redirectPath);
+      }
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

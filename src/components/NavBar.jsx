@@ -1,8 +1,9 @@
-import React from 'react';
 import MagneticButton from './MagneticButton';
-import { theme } from '../constants/theme';
+import { useLocation } from 'react-router-dom';
 
-export default function Navbar({ setPage, currentPage }) {
+export default function Navbar() {
+  const { pathname } = useLocation();
+
   return (
     <nav style={{
       display: 'flex',
@@ -18,8 +19,8 @@ export default function Navbar({ setPage, currentPage }) {
         {['home', 'projects', 'skills', 'about'].map((item) => (
           <MagneticButton 
             key={item} 
-            onClick={() => setPage(item)} 
-            active={currentPage === item}
+            to={`/${item}`}
+            active={pathname === `/${item}`}
           >
             {item}
           </MagneticButton>

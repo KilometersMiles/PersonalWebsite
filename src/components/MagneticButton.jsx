@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { theme } from '../constants/theme';
+import { Link } from 'react-router-dom';
 
-const MagneticButton = ({ children, onClick, active }) => {
+const MagneticButton = ({ children, to, onClick, active }) => {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
+  const Component = to ? Link : 'button';
 
   const handleMouseMove = (e) => {
     const { clientX, clientY, currentTarget } = e;
@@ -32,11 +34,11 @@ const MagneticButton = ({ children, onClick, active }) => {
         </filter>
       </svg>
 
-      <button
+      <Component
+        {...(to ? { to, 'aria-current': active ? 'page' : undefined } : { onClick })}
         onMouseMove={handleMouseMove}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        onClick={onClick}
         style={{
           position: 'relative',
           transform: `translate(${offset.x}px, ${offset.y}px)`,
@@ -53,6 +55,8 @@ const MagneticButton = ({ children, onClick, active }) => {
           fontSize: '0.9rem',
           outline: 'none',
           overflow: 'visible', // Critical for the bolt to be seen
+          display: 'inline-block',
+          textDecoration: 'none',
         }}
       >
         <span style={{ position: 'relative', zIndex: 2 }}>{children}</span>
@@ -72,7 +76,7 @@ const MagneticButton = ({ children, onClick, active }) => {
             zIndex: 1,
           }}
         />
-      </button>
+      </Component>
     </>
   );
 };
