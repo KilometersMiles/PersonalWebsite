@@ -8,31 +8,35 @@ const projects = [
     title: 'FTC Path Follower',
     desc: 'A unique path follower for FTC robots, using LQR control to quickly and accurately follow trajectories.',
     url: '/assets/RobotPhoto.png',
-    type: 'image'
+    type: 'image',
   },
   {
     title: 'FTC Lightspeed',
     desc: 'Generates time optimal trajectories for FTC robots. Includes tools for trajectory creation and visualization.',
     url: '/assets/LightspeedScreenshot.png',
-    type: 'image'
+    type: 'image',
+    link: 'https://github.com/KilometersMiles/FTCLightspeedVisualizer'
   },
   {
     title: 'Portfolio Site',
     desc: 'This site! Built with React and custom CSS, featuring a dynamic background and electric buttons.',
     url: '/assets/PortfolioScreenshot.png',
-    type: 'image'
+    type: 'image',
+    link: 'https://github.com/KilometersMiles/PersonalWebsite'
   },
   {
     title: 'Aluminum Falcons Website',
     desc: 'Aluminum Falcons team site. Check it out at aluminumfalcons.com',
     url: '/assets/AluminumScreenshot.png',
-    type: 'image'
+    type: 'image',
+    link: 'https://aluminumfalcons.com'
   },
   {
     title: 'Rocket Test Stand',
     desc: 'A custom-built test stand for measuring small rocket motor performance.',
     url: '/assets/RocketTestStand.png',
-    type: 'image'
+    type: 'image',
+    link: 'https://github.com/KilometersMiles/StaticTestStand'
   }
 ];
 
@@ -61,7 +65,7 @@ export default function Projects() {
                 <h3>{proj.title}</h3>
               </div>
             ) : (
-              <NavImage title={proj.title} description={proj.desc} imageUrl={proj.url} />
+              <NavImage title={proj.title} description={proj.desc} imageUrl={proj.url} link={proj.link} />
             )}
           </div>
         ))}

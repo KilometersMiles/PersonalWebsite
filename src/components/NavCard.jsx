@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { theme } from '../constants/theme';
 
-const NavCard = React.memo(({ title, description }) => {
+const NavCard = React.memo(({ title, description, link }) => {
   const [hovered, setHovered] = useState(false);
+  const Wrapper = link ? 'a' : 'div';
 
   return (
-    <div
+    <Wrapper
+      {...(link ? { href: link, target: '_blank', rel: 'noopener noreferrer' } : {})}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -19,9 +21,11 @@ const NavCard = React.memo(({ title, description }) => {
         transform: hovered ? 'translateY(-5px) scale(1.02)' : 'translateY(0)',
         boxShadow: hovered ? `0 10px 30px -10px ${theme.primary}44` : 'none',
         maxWidth: '300px',
-        cursor: 'default',
+        cursor: link ? 'pointer' : 'default',
+        display: 'block',
         position: 'relative',
         zIndex: 2,
+        textDecoration: 'none',
       }}
     >
       <h3 style={{ margin: '0 0 1rem 0', color: hovered ? theme.primary : theme.text }}>
@@ -30,7 +34,7 @@ const NavCard = React.memo(({ title, description }) => {
       <p style={{ margin: 0, color: theme.subtext, fontSize: '0.9rem', lineHeight: '1.6' }}>
         {description}
       </p>
-    </div>
+    </Wrapper>
   );
 });
 
