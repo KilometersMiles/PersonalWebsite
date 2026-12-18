@@ -5,10 +5,17 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Miles Higginson</title>
-    <script type="module" crossorigin src="/assets/index-DRNMrVZQ.js"></script>
+    <script type="module" crossorigin src="/assets/index-DcFh-Dll.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-BYdAYEzl.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"></div>
+    <script>
+      const redirectPath = sessionStorage.getItem('spa-redirect');
+      if (redirectPath?.startsWith('/') && !redirectPath.startsWith('//')) {
+        sessionStorage.removeItem('spa-redirect');
+        history.replaceState(null, '', redirectPath);
+      }
+    </script>
   </body>
 </html>
